@@ -1157,13 +1157,13 @@ var[data-var-color="6"] { --var-vg: #FFBCF2; }
 </p>
    <h1 class="no-ref p-name" id="title">WebGPU</h1>
    <p id="w3c-state"><a href="https://www.w3.org/standards/types/#ED">Editor’s Draft</a>,
-    <time class="dt-updated" datetime="2026-12-08">8 December 2026</time></p>
+    <time class="dt-updated" datetime="2026-12-09">9 December 2026</time></p>
    <details open>
     <summary>More details about this document</summary>
     <div data-fill-with="spec-metadata">
      <dl>
       <dt>This version:
-      <dd><a class="u-url" href="https://gpuweb.github.io/gpuweb/">https://gpuweb.github.io/gpuweb/</a><br><a href="https://github.com/ccameron-chromium/gpuweb/blob/5738020c012ff74fba3c17f448795c24592b7845/spec/index.bs">https://github.com/ccameron-chromium/gpuweb/blob/5738020c012ff74fba3c17f448795c24592b7845/spec/index.bs</a>
+      <dd><a class="u-url" href="https://gpuweb.github.io/gpuweb/">https://gpuweb.github.io/gpuweb/</a><br><a href="https://github.com/ccameron-chromium/gpuweb/blob/a56d51f4903896d7ef7ef22da9b86cb887a46b03/spec/index.bs">https://github.com/ccameron-chromium/gpuweb/blob/a56d51f4903896d7ef7ef22da9b86cb887a46b03/spec/index.bs</a>
       <dt>Latest published version:
       <dd><a href="https://www.w3.org/TR/webgpu/">https://www.w3.org/TR/webgpu/</a>
       <dt>Feedback:
@@ -7908,7 +7908,7 @@ by the <a data-link-type="dfn" href="#external-source-dimensions" id="ref-for-ex
 converted into when reading.</p>
     <dt data-md><dfn class="dfn-paneled idl-code" data-dfn-for="GPUExternalTextureDescriptor" data-dfn-type="dict-member" data-export id="dom-gpuexternaltexturedescriptor-linearhdrheadroom"><code>linearHDRHeadroom</code></dfn>, <span> of type <a data-link-type="idl-name" href="https://webidl.spec.whatwg.org/#idl-unrestricted-float" id="ref-for-idl-unrestricted-float②">unrestricted float</a>, defaulting to <code>1</code></span>
     <dd data-md>
-     <p>The <a data-link-type="dfn" href="https://drafts.csswg.org/css-color-hdr-1/#linear-hdr-headroom" id="ref-for-linear-hdr-headroom">linear HDR headroom</a> to tone map the image contents of
+     <p>The <a data-link-type="dfn" href="https://drafts.csswg.org/css-color-hdr-1/#linear-hdr-headroom" id="ref-for-linear-hdr-headroom">linear HDR headroom</a> to <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/canvas.html#tone-map-an-image" id="ref-for-tone-map-an-image">tone map</a> the image contents of
 <code class="idl"><a data-link-type="idl" href="#dom-gpuexternaltexturedescriptor-source" id="ref-for-dom-gpuexternaltexturedescriptor-source②">source</a></code> to when reading.
 Must be ≥ 1 (may be positive infinity).</p>
    </dl>
@@ -7986,10 +7986,11 @@ throw a <code class="idl"><a data-link-type="idl" href="https://webidl.spec.what
              <p>Return an <a data-link-type="abstract-op" href="#abstract-opdef-invalidate" id="ref-for-abstract-opdef-invalidate⑦">invalidated</a> <code class="idl"><a data-link-type="idl" href="#gpuexternaltexture" id="ref-for-gpuexternaltexture①⑥">GPUExternalTexture</a></code>.</p>
            </ol>
           <li data-md>
-           <p>Let <var>data</var> be the result of tone mapping the current image contents of <var>source</var>
-to the <a data-link-type="dfn" href="https://drafts.csswg.org/css-color-hdr-1/#linear-hdr-headroom" id="ref-for-linear-hdr-headroom①">linear HDR headroom</a>
-<var>descriptor</var>.<code class="idl"><a data-link-type="idl" href="#dom-gpuexternaltexturedescriptor-linearhdrheadroom" id="ref-for-dom-gpuexternaltexturedescriptor-linearhdrheadroom③">linearHDRHeadroom</a></code> and
-converting the result into the color space
+           <p>Let <var>toneMapped</var> be the result of <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/canvas.html#tone-map-an-image" id="ref-for-tone-map-an-image①">tone mapping</a> the
+current image contents of <var>source</var> to the <a data-link-type="dfn" href="https://drafts.csswg.org/css-color-hdr-1/#linear-hdr-headroom" id="ref-for-linear-hdr-headroom①">linear HDR headroom</a>
+<var>descriptor</var>.<code class="idl"><a data-link-type="idl" href="#dom-gpuexternaltexturedescriptor-linearhdrheadroom" id="ref-for-dom-gpuexternaltexturedescriptor-linearhdrheadroom③">linearHDRHeadroom</a></code>.</p>
+          <li data-md>
+           <p>Let <var>data</var> be the result of converting <var>toneMapped</var> into the color space
 <var>descriptor</var>.<code class="idl"><a data-link-type="idl" href="#dom-gpuexternaltexturedescriptor-colorspace" id="ref-for-dom-gpuexternaltexturedescriptor-colorspace②">colorSpace</a></code>
 with unpremultiplied alpha.</p>
            <p>This <a href="#color-space-conversions">may result</a> in values outside of the range [0, 1].
@@ -14241,8 +14242,8 @@ If <code class="idl"><a data-link-type="idl" href="#dom-gpucopyexternalimagedest
 conversion might not be necessary. See <a href="#color-space-conversion-elision">§ 3.11.2 Color Space Conversion Elision</a>.</p>
     <dt data-md><dfn class="dfn-paneled idl-code" data-dfn-for="GPUCopyExternalImageDestInfo" data-dfn-type="dict-member" data-export id="dom-gpucopyexternalimagedestinfo-linearhdrheadroom"><code>linearHDRHeadroom</code></dfn>, <span> of type <a data-link-type="idl-name" href="https://webidl.spec.whatwg.org/#idl-unrestricted-float" id="ref-for-idl-unrestricted-float④">unrestricted float</a>, defaulting to <code>1</code></span>
     <dd data-md>
-     <p>Describes the <a data-link-type="dfn" href="https://drafts.csswg.org/css-color-hdr-1/#linear-hdr-headroom" id="ref-for-linear-hdr-headroom②">linear HDR headroom</a> to tone map the source image to before encoding into
-<code class="idl"><a data-link-type="idl" href="#dom-gpucopyexternalimagedestinfo-colorspace" id="ref-for-dom-gpucopyexternalimagedestinfo-colorspace②">colorSpace</a></code>.
+     <p>Describes the <a data-link-type="dfn" href="https://drafts.csswg.org/css-color-hdr-1/#linear-hdr-headroom" id="ref-for-linear-hdr-headroom②">linear HDR headroom</a> to <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/canvas.html#tone-map-an-image" id="ref-for-tone-map-an-image②">tone map</a> the source image to
+before encoding into <code class="idl"><a data-link-type="idl" href="#dom-gpucopyexternalimagedestinfo-colorspace" id="ref-for-dom-gpucopyexternalimagedestinfo-colorspace②">colorSpace</a></code>.
 Must be ≥ 1 (may be positive infinity).</p>
    </dl>
    <h4 class="dfn-paneled heading idl-code settled" data-dfn-type="dictionary" data-export data-level="11.2.5" data-lt="GPUCopyExternalImageSourceInfo" id="gpucopyexternalimagesourceinfo"><span class="secno">11.2.5. </span><span class="content"><code>GPUCopyExternalImageSourceInfo</code>
@@ -20468,6 +20469,11 @@ the <a data-link-type="dfn" href="#texel-block-height" id="ref-for-texel-block-h
         <li data-md>
          <p>Let <var>dstSubregion</var> be <a data-link-type="abstract-op" href="#abstract-opdef-texture-copy-sub-region" id="ref-for-abstract-opdef-texture-copy-sub-region⑤">texture copy sub-region</a> (<var>dstOrigin</var>.<a data-link-type="dfn" href="#gpuorigin3d-z" id="ref-for-gpuorigin3d-z⑧">z</a>) of <var>destination</var>.</p>
         <li data-md>
+         <p>Let <var>srcImage</var> be the result of <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/canvas.html#tone-map-an-image" id="ref-for-tone-map-an-image③">tone mapping</a>
+<var>source</var>.<code class="idl"><a data-link-type="idl" href="#dom-gpucopyexternalimagesourceinfo-source" id="ref-for-dom-gpucopyexternalimagesourceinfo-source③">source</a></code> to the
+<a data-link-type="dfn" href="https://drafts.csswg.org/css-color-hdr-1/#linear-hdr-headroom" id="ref-for-linear-hdr-headroom③">linear HDR headroom</a>
+<var>destination</var>.<code class="idl"><a data-link-type="idl" href="#dom-gpucopyexternalimagedestinfo-linearhdrheadroom" id="ref-for-dom-gpucopyexternalimagedestinfo-linearhdrheadroom②">linearHDRHeadroom</a></code>.</p>
+        <li data-md>
          <p>For each <var>y</var> in the range [0, <var>copySize</var>.<a data-link-type="dfn" href="#gpuextent3d-height" id="ref-for-gpuextent3d-height②⑤">height</a> − 1]:</p>
          <ol>
           <li data-md>
@@ -20479,9 +20485,7 @@ the <a data-link-type="dfn" href="#texel-block-height" id="ref-for-texel-block-h
             <li data-md>
              <p>Let <var>srcColor</var> be the <a href="#color-spaces">color-managed color value</a> of the pixel at
 (<var>srcOrigin</var>.<a data-link-type="dfn" href="#gpuorigin2d-x" id="ref-for-gpuorigin2d-x①">x</a> + <var>x</var>, <var>srcOrigin</var>.<a data-link-type="dfn" href="#gpuorigin2d-y" id="ref-for-gpuorigin2d-y①">y</a> + <var>srcY</var>) of
-<var>source</var>.<code class="idl"><a data-link-type="idl" href="#dom-gpucopyexternalimagesourceinfo-source" id="ref-for-dom-gpucopyexternalimagesourceinfo-source③">source</a></code>, tone mapped to the
-<a data-link-type="dfn" href="https://drafts.csswg.org/css-color-hdr-1/#linear-hdr-headroom" id="ref-for-linear-hdr-headroom③">linear HDR headroom</a>
-<var>destination</var>.<code class="idl"><a data-link-type="idl" href="#dom-gpucopyexternalimagedestinfo-linearhdrheadroom" id="ref-for-dom-gpucopyexternalimagedestinfo-linearhdrheadroom②">linearHDRHeadroom</a></code>.</p>
+<var>srcImage</var>.</p>
             <li data-md>
              <p>Let <var>dstColor</var> be the numeric RGBA value resulting from applying any
 <a href="#color-space-conversions">color encoding</a> required by
@@ -27449,6 +27453,7 @@ for (const dataLink of dataLinks) {
      <li><span class="dfn-paneled" id="c3b2d08c">task source</span>
      <li><span class="dfn-paneled" id="2ed4c658">toBlob(callback, type, quality)</span>
      <li><span class="dfn-paneled" id="0b915689">toDataURL(type, quality)</span>
+     <li><span class="dfn-paneled" id="373425ef">tone map an image</span>
      <li><span class="dfn-paneled" id="f6bfc852">transferControlToOffscreen()</span>
      <li><span class="dfn-paneled" id="43c0bba7">transferToImageBitmap()</span>
      <li><span class="dfn-paneled" id="5474e1ba">width <small>(for HTMLCanvasElement)</small></span>
@@ -29342,6 +29347,7 @@ let dfnPanelData = {
 "35e4c7c6": {"dfnID":"35e4c7c6","dfnText":"atomic_vec2u_min_max","external":true,"refSections":[{"refs":[{"id":"ref-for-extension-atomic_vec2u_min_max"}],"title":"25.25. \"atomic-vec2u-min-max\"\n"}],"url":"https://gpuweb.github.io/gpuweb/wgsl/#extension-atomic_vec2u_min_max"},
 "35f3967f": {"dfnID":"35f3967f","dfnText":"create","external":true,"refSections":[{"refs":[{"id":"ref-for-arraybuffer-create"}],"title":"5.2. Buffer Mapping"}],"url":"https://webidl.spec.whatwg.org/#arraybuffer-create"},
 "36333997": {"dfnID":"36333997","dfnText":"length","external":true,"refSections":[{"refs":[{"id":"ref-for-byte-sequence-length"}],"title":"19.2. GPUQueue\n\n"}],"url":"https://infra.spec.whatwg.org/#byte-sequence-length"},
+"373425ef": {"dfnID":"373425ef","dfnText":"tone map an image","external":true,"refSections":[{"refs":[{"id":"ref-for-tone-map-an-image"},{"id":"ref-for-tone-map-an-image\u2460"}],"title":"6.4.1. Importing External Textures"},{"refs":[{"id":"ref-for-tone-map-an-image\u2461"}],"title":"11.2.4. GPUCopyExternalImageDestInfo\n\n\n"},{"refs":[{"id":"ref-for-tone-map-an-image\u2462"}],"title":"19.2. GPUQueue\n\n"}],"url":"https://html.spec.whatwg.org/multipage/canvas.html#tone-map-an-image"},
 "38146eec": {"dfnID":"38146eec","dfnText":"location","external":true,"refSections":[{"refs":[{"id":"ref-for-input-output-locations"},{"id":"ref-for-input-output-locations\u2460"},{"id":"ref-for-input-output-locations\u2461"}],"title":"10.3.1. Render Pipeline Creation"},{"refs":[{"id":"ref-for-input-output-locations\u2462"},{"id":"ref-for-input-output-locations\u2463"},{"id":"ref-for-input-output-locations\u2464"},{"id":"ref-for-input-output-locations\u2465"},{"id":"ref-for-input-output-locations\u2466"}],"title":"10.3.4. Fragment State"},{"refs":[{"id":"dc9a01560"}],"title":"10.3.5.1. Blend State"},{"refs":[{"id":"dc9a01561"}],"title":"10.3.7.1. Vertex Formats"},{"refs":[{"id":"ref-for-input-output-locations\u2467"}],"title":"23.2.6. Fragment Processing"},{"refs":[{"id":"ref-for-input-output-locations\u2468"},{"id":"ref-for-input-output-locations\u2460\u24ea"}],"title":"25.17. \"dual-source-blending\"\n"}],"url":"https://gpuweb.github.io/gpuweb/wgsl/#input-output-locations"},
 "3a7d33f4": {"dfnID":"3a7d33f4","dfnText":"WebGL Drawing Buffer","external":true,"refSections":[{"refs":[{"id":"ref-for-THE_DRAWING_BUFFER"}],"title":"19.2. GPUQueue\n\n"}],"url":"https://www.khronos.org/registry/webgl/specs/latest/1.0/#THE_DRAWING_BUFFER"},
 "3abb7823": {"dfnID":"3abb7823","dfnText":"dual_source_blending","external":true,"refSections":[{"refs":[{"id":"ref-for-extension-dual_source_blending"}],"title":"25.17. \"dual-source-blending\"\n"}],"url":"https://gpuweb.github.io/gpuweb/wgsl/#extension-dual_source_blending"},
@@ -32744,6 +32750,7 @@ let refsData = {
 "https://html.spec.whatwg.org/multipage/canvas.html#offscreencanvas-placeholder": {"displayText":"placeholder canvas element","export":true,"for_":[],"level":"","normative":true,"shortname":"html","spec":"html","status":"anchor-block","text":"placeholder canvas element","type":"dfn","url":"https://html.spec.whatwg.org/multipage/canvas.html#offscreencanvas-placeholder"},
 "https://html.spec.whatwg.org/multipage/canvas.html#predefinedcolorspace": {"displayText":"PredefinedColorSpace","export":true,"for_":[],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"PredefinedColorSpace","type":"enum","url":"https://html.spec.whatwg.org/multipage/canvas.html#predefinedcolorspace"},
 "https://html.spec.whatwg.org/multipage/canvas.html#the-image-argument-is-not-origin-clean": {"displayText":"is not origin-clean","export":false,"for_":[],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"is not origin-clean","type":"dfn","url":"https://html.spec.whatwg.org/multipage/canvas.html#the-image-argument-is-not-origin-clean"},
+"https://html.spec.whatwg.org/multipage/canvas.html#tone-map-an-image": {"displayText":"tone map an image","export":true,"for_":[],"level":"","normative":true,"shortname":"html","spec":"html","status":"anchor-block","text":"tone map an image","type":"dfn","url":"https://html.spec.whatwg.org/multipage/canvas.html#tone-map-an-image"},
 "https://html.spec.whatwg.org/multipage/embedded-content.html#dom-img-naturalheight": {"displayText":"naturalHeight","export":true,"for_":["HTMLImageElement"],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"naturalHeight","type":"attribute","url":"https://html.spec.whatwg.org/multipage/embedded-content.html#dom-img-naturalheight"},
 "https://html.spec.whatwg.org/multipage/embedded-content.html#dom-img-naturalwidth": {"displayText":"naturalWidth","export":true,"for_":["HTMLImageElement"],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"naturalWidth","type":"attribute","url":"https://html.spec.whatwg.org/multipage/embedded-content.html#dom-img-naturalwidth"},
 "https://html.spec.whatwg.org/multipage/embedded-content.html#htmlimageelement": {"displayText":"HTMLImageElement","export":true,"for_":[],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"HTMLImageElement","type":"interface","url":"https://html.spec.whatwg.org/multipage/embedded-content.html#htmlimageelement"},
