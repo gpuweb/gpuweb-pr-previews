@@ -516,7 +516,6 @@ dictionary GPUBindGroupLayoutEntry {
     GPUSamplerBindingLayout sampler;
     GPUTextureBindingLayout texture;
     GPUStorageTextureBindingLayout storageTexture;
-    GPUFormatlessStorageTextureBindingLayout formatlessStorageTexture;
     GPUExternalTextureBindingLayout externalTexture;
 };
 
@@ -570,21 +569,16 @@ enum GPUStorageTextureAccess {
     "read-write",
 };
 
-dictionary GPUStorageTextureBindingLayout {
-    GPUStorageTextureAccess access = "write-only";
-    required GPUTextureFormat format;
-    GPUTextureViewDimension viewDimension = "2d";
-};
-
-enum GPUTextureFormatFamily {
+enum GPUTextureComponentType {
     "float",
     "sint",
     "uint",
 };
 
-dictionary GPUFormatlessStorageTextureBindingLayout {
-    required GPUTextureFormatFamily formatFamily;
+dictionary GPUStorageTextureBindingLayout {
     GPUStorageTextureAccess access = "write-only";
+    GPUTextureFormat format;
+    GPUTextureComponentType componentType;
     GPUTextureViewDimension viewDimension = "2d";
 };
 
