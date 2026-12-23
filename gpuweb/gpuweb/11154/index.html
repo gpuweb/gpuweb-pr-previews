@@ -1163,7 +1163,7 @@ var[data-var-color="6"] { --var-vg: #FFBCF2; }
     <div data-fill-with="spec-metadata">
      <dl>
       <dt>This version:
-      <dd><a class="u-url" href="https://gpuweb.github.io/gpuweb/">https://gpuweb.github.io/gpuweb/</a><br><a href="https://github.com/castano/gpuweb/blob/8bfe38dd2eac1179f9440d01d8a78a382313ba05/spec/index.bs">https://github.com/castano/gpuweb/blob/8bfe38dd2eac1179f9440d01d8a78a382313ba05/spec/index.bs</a>
+      <dd><a class="u-url" href="https://gpuweb.github.io/gpuweb/">https://gpuweb.github.io/gpuweb/</a><br><a href="https://github.com/castano/gpuweb/blob/078ac9ea4ff98c75fb5e45510895277bb7c2c4da/spec/index.bs">https://github.com/castano/gpuweb/blob/078ac9ea4ff98c75fb5e45510895277bb7c2c4da/spec/index.bs</a>
       <dt>Latest published version:
       <dd><a href="https://www.w3.org/TR/webgpu/">https://www.w3.org/TR/webgpu/</a>
       <dt>Feedback:
@@ -10671,7 +10671,8 @@ Entry point names follow the rules defined in <a data-link-type="dfn" href="http
     <a data-link-type="dfn" href="https://webidl.spec.whatwg.org/#idl-record" id="ref-for-idl-record①"><c- b>record</c-></a>&lt;<a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-USVString" id="ref-for-idl-USVString⑨"><c- b>USVString</c-></a>, <a data-link-type="idl-name" href="#typedefdef-gpupipelineconstantvalue" id="ref-for-typedefdef-gpupipelineconstantvalue"><c- n>GPUPipelineConstantValue</c-></a>> <a class="idl-code" data-default="{}" data-link-type="dict-member" data-type="record<USVString, GPUPipelineConstantValue>" href="#dom-gpuprogrammablestage-constants" id="ref-for-dom-gpuprogrammablestage-constants①"><c- g>constants</c-></a> = {};
 };
 
-<c- b>typedef</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-double" id="ref-for-idl-double③"><c- b>double</c-></a> <a class="idl-code" data-link-type="typedef" href="#typedefdef-gpupipelineconstantvalue" id="ref-for-typedefdef-gpupipelineconstantvalue①"><c- g>GPUPipelineConstantValue</c-></a>; // May represent WGSL's bool, f32, i32, u32, and f16 if enabled.
+// May represent WGSL's bool, f32, i32, u32, and f16 if enabled.
+<c- b>typedef</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-double" id="ref-for-idl-double③"><c- b>double</c-></a> <a class="idl-code" data-link-type="typedef" href="#typedefdef-gpupipelineconstantvalue" id="ref-for-typedefdef-gpupipelineconstantvalue①"><c- g>GPUPipelineConstantValue</c-></a>;
 </pre>
    <p><code class="idl"><a data-link-type="idl" href="#gpuprogrammablestage" id="ref-for-gpuprogrammablestage③">GPUProgrammableStage</a></code> has the following members:</p>
    <dl>
@@ -28576,7 +28577,8 @@ for (const dataLink of dataLinks) {
     <a data-link-type="dfn" href="https://webidl.spec.whatwg.org/#idl-record"><c- b>record</c-></a>&lt;<a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-USVString"><c- b>USVString</c-></a>, <a data-link-type="idl-name" href="#typedefdef-gpupipelineconstantvalue"><c- n>GPUPipelineConstantValue</c-></a>> <a class="idl-code" data-default="{}" data-link-type="dict-member" data-type="record<USVString, GPUPipelineConstantValue>" href="#dom-gpuprogrammablestage-constants"><c- g>constants</c-></a> = {};
 };
 
-<c- b>typedef</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-double"><c- b>double</c-></a> <a class="idl-code" data-link-type="typedef" href="#typedefdef-gpupipelineconstantvalue"><c- g>GPUPipelineConstantValue</c-></a>; // May represent WGSL's bool, f32, i32, u32, and f16 if enabled.
+// May represent WGSL's bool, f32, i32, u32, and f16 if enabled.
+<c- b>typedef</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-double"><c- b>double</c-></a> <a class="idl-code" data-link-type="typedef" href="#typedefdef-gpupipelineconstantvalue"><c- g>GPUPipelineConstantValue</c-></a>;
 
 [<a class="idl-code" data-link-type="extended-attribute" href="https://webidl.spec.whatwg.org/#Exposed"><c- g>Exposed</c-></a>=(<c- n>Window</c->, <c- n>Worker</c->), <a class="idl-code" data-link-type="extended-attribute" href="https://webidl.spec.whatwg.org/#SecureContext"><c- g>SecureContext</c-></a>]
 <c- b>interface</c-> <a class="idl-code" data-link-type="interface" href="#gpucomputepipeline"><c- g>GPUComputePipeline</c-></a> {
